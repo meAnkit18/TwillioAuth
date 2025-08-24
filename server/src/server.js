@@ -9,6 +9,11 @@ import authRoutes from "./routes/auth.routes.js";
 import { authLimiter, otpLimiter } from "./config/rateLimit.js";
 
 const app = express();
+app.use(cors({
+  origin: "https://twillio-auth-f52u.vercel.app", 
+  credentials: true
+}));
+
 app.use(helmet());
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
